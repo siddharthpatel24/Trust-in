@@ -176,7 +176,7 @@ function App() {
       </div>
 
       {/* Header */}
-      <header className={`backdrop-blur-xl border-b sticky top-12 z-40 transition-all duration-300 ${
+      {/* <header className={`backdrop-blur-xl border-b sticky top-12 z-40 transition-all duration-300 ${
         isDark 
           ? 'bg-rose-950/50 border-rose-500/20' 
           : 'bg-amber-50/60 border-amber-200/40'
@@ -195,9 +195,7 @@ function App() {
                 } bg-clip-text text-transparent`}>
                   BUDGET APP
                 </h1>
-                  {/* <p className={`text-sm ${isDark ? 'text-rose-300' : 'text-rose-600'}`}>
-                    Manage your shared expenses
-                  </p> */}
+                  
               </div>
             </div>
             
@@ -221,7 +219,7 @@ function App() {
             </div>
           </div>
         </div>
-      </header>
+      </header> */}
 
       {/* Main Content */}
       <main className="max-w-4xl mx-auto px-4 py-8 animate-scale-in">
