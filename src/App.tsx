@@ -18,6 +18,7 @@ import LoadingSpinner from './components/LoadingSpinner';
 // import WaterDutyTracker from './components/WaterDutyTracker';
 import { budgetService, expenseService, roommateService } from './firebase/firestore';
 import toast from 'react-hot-toast';
+import SnowOverlay from "./components/SnowOverlay";
 
 interface Expense {
   id: string;
@@ -137,7 +138,7 @@ function App() {
           isDark ? 'bg-pink-600' : 'bg-pink-300'
         }`} />
       </div>
-
+        <SnowOverlay />
       <Toaster 
         position="top-right"
         toastOptions={{
