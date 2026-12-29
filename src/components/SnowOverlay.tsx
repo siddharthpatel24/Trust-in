@@ -6,9 +6,10 @@ export default function SnowOverlay() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d");
+    if (!canvas) return;
 
-    if (!canvas || !ctx) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
     let width = window.innerWidth;
     let height = window.innerHeight;
@@ -16,13 +17,12 @@ export default function SnowOverlay() {
     canvas.width = width;
     canvas.height = height;
 
-    const flakes = Array.from({ length: 150 }, () => ({
+    const flakes = Array.from({ length: 80 }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: Math.random() * 2.5 + 1.5,
-      speed: Math.random() * 1.2 + 0.6,
-      drift: Math.random() * 0.8 - 0.4,
-      opacity: Math.random() * 0.4 + 0.6,
+      r: Math.random() * 2 + 1,
+      speed: Math.random() + 0.5,
+      drift: Math.random() * 0.5 - 0.25,
     }));
 
     const resize = () => {
@@ -38,14 +38,12 @@ export default function SnowOverlay() {
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "rgba(255,255,255,0.7)";
+      ctx.beginPath();
 
       for (const f of flakes) {
-        ctx.beginPath();
-        ctx.fillStyle = `rgba(255,255,255,${f.opacity})`;
-        ctx.shadowBlur = 5;
-        ctx.shadowColor = "rgba(255,255,255,0.8)";
+        ctx.moveTo(f.x, f.y);
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fill();
 
         f.y += f.speed;
         f.x += f.drift;
@@ -59,7 +57,7 @@ export default function SnowOverlay() {
         if (f.x < 0) f.x = width;
       }
 
-      ctx.shadowBlur = 0;
+      ctx.fill();
       animationId = requestAnimationFrame(draw);
     };
 
@@ -76,7 +74,8 @@ export default function SnowOverlay() {
       ref={canvasRef}
       style={{
         position: "fixed",
-        inset: 0,
+        top: 0,
+        left: 0,
         width: "100%",
         height: "100%",
         pointerEvents: "none",
